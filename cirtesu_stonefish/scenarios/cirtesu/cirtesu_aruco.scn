@@ -19,7 +19,7 @@
         <look name="aruco2" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-2.png"/>
         <look name="aruco3" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-3.png"/>
         <look name="aruco4" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-4.png"/>
-        <look name="aruco5" gray="1.0" roughness="0.8" texture="cirtesu/aurco_4x4_1000-5.png"/>
+        <look name="aruco5" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-5.png"/>
         <look name="aruco6" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-6.png"/>
         <look name="aruco7" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-7.png"/>
         <look name="aruco8" gray="1.0" roughness="0.8" texture="cirtesu/aruco_4x4_1000-8.png"/>

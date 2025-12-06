@@ -16,7 +16,7 @@
 		
     </looks>    
 
-	<robot name="bluerov" fixed="false" self_collisions="false">
+	<robot name="$(arg vehicle_name)" fixed="false" self_collisions="false">
 		<base_link name="Vehicle" type="compound" physics="submerged">
 			<external_part name="SideR" type="model" physics="submerged" buoyant="false">
 				<!--<physical>
@@ -543,7 +543,7 @@
 			<!-- <origin rpy="3.1416 0.0 1.57" xyz="0.0 0.0 0.0"/> -->
 			<origin rpy="0.0 0.0 1.57" xyz="0.0 0.0 0.0"/>
 			<!-- <ros_publisher topic="/$(arg robot_name)/dynamics/odometry"/> -->
-			<ros_publisher topic="/bluerov/navigator/odometry"/>
+			<ros_publisher topic="/$(arg vehicle_name)/navigator/odometry"/>
 		</sensor>
 
 		
@@ -554,14 +554,14 @@
 			<specs beam_angle="30.0"/>
 			<range velocity="9.0 9.0 9.0" altitude_min="0.5" altitude_max="81.0"/>
 			<noise velocity="0.0015" altitude="0.001"/>
-			<ros_publisher topic="/bluerov/navigator/dvl_sim" altitude_topic="/bluerov/navigator/altitude"/>
+			<ros_publisher topic="/$(arg vehicle_name)/navigator/dvl_sim" altitude_topic="/$(arg vehicle_name)/navigator/altitude"/>
 		</sensor>
 
 		<sensor name="gps" type="gps" rate="1.0">
 			<link name="Vehicle"/>
 			<origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 -0.15"/>
 			<noise ned_position="0.5"/>
-			<ros_publisher topic="/bluerov/gps"/>
+			<ros_publisher topic="/$(arg vehicle_name)/gps"/>
 		</sensor>
 
 		<sensor name="base_link" rate="20.0" type="imu">
@@ -571,7 +571,7 @@
             <!-- <history samples="1"/> -->
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 1.57"/>
             <link name="Vehicle"/>
-			<ros_publisher topic="/bluerov/imu/data"/>
+			<ros_publisher topic="/$(arg vehicle_name)/imu/data"/>
         </sensor>
 
 		<sensor name="Pressure" rate="10.0" type="pressure">
@@ -580,7 +580,7 @@
             <history samples="1"/>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
             <link name="Vehicle"/>
-			<ros_publisher topic="/bluerov/pressure"/>
+			<ros_publisher topic="/$(arg vehicle_name)/pressure"/>
         </sensor>
 
 		
@@ -614,7 +614,7 @@
 			<!-- <origin xyz="0.0 0.22 -0.05" rpy="-1.57 3.1416 0"/>   para camara rgb de bluerobotics -->
 			<origin xyz="0.0 -0.07 0.24" rpy="0.0 0.0 0.0"/>
 			<link name="CameraLink"/>
-			<ros_publisher topic="/bluerov"/>
+			<ros_publisher topic="/$(arg vehicle_name)"/>
         </sensor>
 
 		 <sensor name="camera" rate="20.0" type="camera">
@@ -622,7 +622,7 @@
 			<!-- <origin xyz="0.0 0.18 -0.02" rpy="0.0 0.0 0.0"/> -->
 			<origin xyz="0.0 -0.02 0.2" rpy="0.0 0.0 0.0"/>
 			<link name="CameraLink"/>
-			<ros_publisher topic="/bluerov/camera"/>
+			<ros_publisher topic="/$(arg vehicle_name)/camera"/>
 		</sensor>
 
 
@@ -631,7 +631,7 @@
             <noise depth="0.02"/>
             <origin xyz="0.1 0.0 0.22" rpy="1.37 0.0 1.57"/>
             <link name="Vehicle"/>
-			<ros_publisher topic="/bluerov/depth_camera"/>
+			<ros_publisher topic="/$(arg vehicle_name)/depth_camera"/>
         </sensor>
 
 		<sensor name="ping2_left" rate="10.0" type="profiler">
@@ -641,7 +641,7 @@
 			<history samples="1"/>
 			<origin xyz="0.1 0.0 0.22" rpy="0.0 0.0 -0.535"/>
 			<link name="Vehicle"/>
-			<ros_publisher topic="/bluerov/ping2_left"/>
+			<ros_publisher topic="/$(arg vehicle_name)/ping2_left"/>
 		</sensor>
 
 		<sensor name="ping2_right" rate="10.0" type="profiler">
@@ -651,16 +651,16 @@
 			<history samples="1"/>
 			<origin xyz="0.1 0.0 0.22" rpy="0.0 0.0 0.535"/>
 			<link name="Vehicle"/>
-			<ros_publisher topic="/bluerov/ping2_right"/>
+			<ros_publisher topic="/$(arg vehicle_name)/ping2_right"/>
 		</sensor>
 
                
 		
 
-		<world_transform rpy="0.0 0.0 1.57" xyz="5.5 3 0.0"/>
+		<world_transform rpy="$(arg orientation)" xyz="$(arg position)"/>
 
 		<!--   ROS SUBSCRIBERS / PUBLISHER THRUST/FORCES   -->
-		<ros_subscriber thrusters="/bluerov/setpoint/pwm" servos="/bluerov/desired_joint_states"/>
+		<ros_subscriber thrusters="/$(arg vehicle_name)/setpoint/pwm" servos="/$(arg vehicle_name)/desired_joint_states"/>
 		<!-- <ros_publisher servos="/bluerov/joint_states"/> -->
 		<!-- <ros_subscriber thrusters="/bluerov/controller/thruster_setpoints_sim" forces="/bluerov/controller/thruster_manager/input_stamped"/> -->
 		<!-- <ros_publisher thrusters="/bluerov/controller/thruster_state" forces="/bluerov/controller/thruster_manager/output"/> -->

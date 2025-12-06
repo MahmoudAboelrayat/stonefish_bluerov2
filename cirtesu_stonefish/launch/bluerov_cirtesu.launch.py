@@ -55,10 +55,11 @@ def generate_launch_description():
         #     executable='bluerov2_logitechF310teleop.py',
         #     output='screen',
         # ),
-            Node(
+        Node(
             package='cirtesu_stonefish',
             executable='odom2tf.py',
             output='screen',
+            namespace='bluerov',
         ),
         Node(
             package='cirtesu_stonefish',
@@ -68,8 +69,6 @@ def generate_launch_description():
             output='screen',
             emulate_tty='true',
         ),
-        
-
         # Launch core_sim
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(core_sim),

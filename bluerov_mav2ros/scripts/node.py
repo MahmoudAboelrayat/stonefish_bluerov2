@@ -9,7 +9,15 @@ from include.bridge import Bridge
 class Bluerov2(Node, Bridge):
     def __init__(self):
         Node.__init__(self, node_name="bluerov2_mav2ros", namespace="bluerov")
-        Bridge.__init__(self, device="udp:127.0.0.1:14445", baudrate=115200)
+        
+        # --- NEW CODE: Declare parameter ---
+        self.declare_parameter('mavlink_url', "udp:127.0.0.1:14445")
+        mavlink_url = self.get_parameter('mavlink_url').value
+        # -----------------------------------
+
+        # Pass the parameter to the Bridge
+        Bridge.__init__(self, device=mavlink_url, baudrate=115200)
+        
 
         # Suscripción al tópico set_pwm
         self.create_subscription(UInt16MultiArray, "set_rc_channels", self._pwm_callback, 1)

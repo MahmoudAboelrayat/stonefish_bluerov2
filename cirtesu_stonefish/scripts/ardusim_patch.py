@@ -12,6 +12,7 @@ from sensor_msgs.msg import NavSatFix
 from sensor_msgs.msg import Imu
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import FluidPressure
+from mavros_msgs.msg import RCOut
 
 
 from tf_transformations import quaternion_from_euler, euler_from_quaternion
@@ -21,7 +22,11 @@ import numpy as np
 class Patch(Node):
     def __init__(self, node_name, namespace):
         super().__init__(node_name, namespace=namespace)
-       
+        self.declare_parameter('sitl_port', 9002)
+        self.declare_parameter('sitl_ip', '127.0.0.1')
+        
+        self.sitl_port = self.get_parameter('sitl_port').value
+        self.sitl_ip = self.get_parameter('sitl_ip').value
         # Subscribers
         self.create_subscription(Imu, "imu/data", self._imu_callback, 1),
         self.create_subscription(NavSatFix, "gps", self._gps_callback, 1),
@@ -30,12 +35,13 @@ class Patch(Node):
 
         # Publishers
         self.pub_pwm = self.create_publisher(Float64MultiArray, "setpoint/pwm", 1)
-
+        self.rc_out_pub = self.create_publisher(RCOut, "/bluerov2/rc/out", 1)
         # Publish everything
         self.timer = self.create_timer(1/50, self.looper)
 
         self.sock_sitl = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.sock_sitl.bind(('', 9002))
+        # self.sock_sitl.bind(('', 9012))
+        self.sock_sitl.bind(('', self.sitl_port))
         self.sock_sitl.settimeout(0.1)
 
         self.imu = None
@@ -93,23 +99,24 @@ class Patch(Node):
         pwm = decoded[3:]
         
 
-        if self.namespace=='/bluerov':
-            pwm_thrusters = pwm[0:8]
-            pwm_setpoint = [(x-1500)/400 for x in pwm_thrusters]
 
         if self.namespace=='/blueboat':
             TAM = np.array([[.5, .5],[1, -1]])
             pwm_setpoint_polar = np.array([(pwm[2]-1500)/500, (pwm[0]-1500)/500])
             pwm_setpoint = np.matmul(np.linalg.pinv(TAM), pwm_setpoint_polar)
+        else:
+            pwm_thrusters = pwm[0:8]
+            pwm_setpoint = [(x-1500)/400 for x in pwm_thrusters]
 
         # print(pwm_setpoint)
 
         # print(pwm_setpoint)
         msg_pwm = Float64MultiArray(data=pwm_setpoint)
-
+        msg_rc_out = RCOut(channels=pwm_thrusters)
         # Publish pwm 
         self.pub_pwm.publish(msg_pwm)
-
+        self.get_logger().info(f"Published PWM: {msg_pwm.data}", once=True)
+        self.rc_out_pub.publish(msg_rc_out)
         # Set mesasges
         accel = (self.imu.linear_acceleration.x, self.imu.linear_acceleration.y, self.imu.linear_acceleration.z)
         gyro = (self.imu.angular_velocity.x, self.imu.angular_velocity.y, self.imu.angular_velocity.z)
@@ -172,7 +179,7 @@ def main(args=None):
     init_sock.sendto(init_json.encode(), ("127.0.0.1", 9003))  # o 9002 si es blueboat
     init_sock.close()
 
-    patch = Patch(node_name="ardusim_patch", namespace='bluerov2')
+    patch = Patch(node_name="ardusim_patch_test", namespace='bluerov2')
     # patch = Patch(node_name="ardusim_patch", namespace='blueboat')
     
     rclpy.spin(patch)

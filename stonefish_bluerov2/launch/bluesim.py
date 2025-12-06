@@ -67,14 +67,14 @@ def generate_launch_description():
     robot_description = Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
-            namespace='bluerov2',
+            namespace='bluerov',
             output='screen',
             parameters=[{'robot_description': '/home/bvibhav/ros_hume/src/stonefish_bluerov2/data/urdf/bluerov2.urdf'}],
         )
 
     ardusim_bluerov2 = Node(
             package='stonefish_bluerov2',
-            namespace='bluerov2',
+            namespace='bluerov',
             executable='ardusim_patch.py',
             name='ardusim_bluerov2',
             output='screen',

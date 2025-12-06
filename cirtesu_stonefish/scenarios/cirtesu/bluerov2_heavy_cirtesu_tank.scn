@@ -36,10 +36,17 @@
 	<include file="$(find cirtesu_stonefish)/scenarios/cirtesu/cirtesu_aruco.scn" />
 	
 
-	
+	<include file="$(find cirtesu_stonefish)/scenarios/cirtesu/bluerov2_cirtesu_alpha.scn">
+		<arg name="vehicle_name" value="bluerov"/>
+		<arg name="position" value="5.5 3.0 0.0"/>
+		<arg name="orientation" value="0.0 0.0 1.57"/>
+	</include>
 
-<include file="$(find cirtesu_stonefish)/scenarios/cirtesu/bluerov2_cirtesu_alpha.scn" />
-		
+<!-- 
+	<include file="$(find cirtesu_stonefish)/scenarios/cirtesu/bluerov2_cirtesu_alpha.scn" >
+		<arg name="vehicle_name" value="bluerov2"/>
+	</include>
+		 -->
 	
 	
 	<include file="$(find cirtesu_stonefish)/scenarios/objects/blackbox.scn" />

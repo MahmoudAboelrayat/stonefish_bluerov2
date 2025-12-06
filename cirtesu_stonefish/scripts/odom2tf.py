@@ -13,9 +13,17 @@ class OdomToTf(Node):
     def __init__(self):
         super().__init__('odom_to_tf')
         qos_profile = QoSProfile(depth=10)
+
+        raw_ns = self.get_namespace()
+        clean_ns = raw_ns.lstrip('/')
+        if clean_ns:
+            self.child_frame = f'{clean_ns}/base_link'
+        else:
+            self.child_frame = 'bluerov/base_link'
+
         self.subscription = self.create_subscription(
             Odometry,
-            '/bluerov/navigator/odometry',
+            'navigator/odometry',
             self.callback,
             qos_profile)
         self.br = TransformBroadcaster(self)
@@ -25,7 +33,7 @@ class OdomToTf(Node):
 
         t.header.stamp = Time(seconds=msg.header.stamp.sec, nanoseconds=msg.header.stamp.nanosec).to_msg()
         t.header.frame_id = 'world_ned'
-        t.child_frame_id = 'bluerov/base_link'
+        t.child_frame_id = self.child_frame
 
         t.transform.translation.x = msg.pose.pose.position.x
         t.transform.translation.y = msg.pose.pose.position.y

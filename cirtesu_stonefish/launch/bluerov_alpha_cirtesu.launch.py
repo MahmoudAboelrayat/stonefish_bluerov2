@@ -62,7 +62,7 @@ def generate_launch_description():
         ),
         Node(
             package='cirtesu_stonefish',
-            namespace='bluerov',
+            namespace='bluerov2',
             executable='ardusim_patch.py',
             name='ardusim_patch',
             output='screen',
